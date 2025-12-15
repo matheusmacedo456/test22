@@ -1,0 +1,233 @@
+Perfeito. Agora sim você está pensando **como produto real / SaaS** 👍
+Abaixo está a **CONTINUAÇÃO / VERSÃO 2 DO PROMPT**, já incluindo **CLIENT protegido, controle total do ADMIN, usuários, licenças e produtos sincronizados**.
+
+Você pode **colar isso logo abaixo do primeiro prompt no Replit AI** (ou Claude, Cursor, etc).
+
+---
+
+## 🔐 PROMPT – PARTE 2 (CLIENT + ADMIN + LICENÇAS)
+
+> **Atualize o projeto anterior** mantendo toda a segurança já criada e **adicione as funcionalidades abaixo SEM quebrar nada existente.**
+
+---
+
+## 🧠 NOVOS CONCEITOS IMPORTANTES
+
+### 👤 ROLES DO SISTEMA
+
+O sistema deve ter **3 níveis**:
+
+1. **ADMIN**
+2. **CLIENT**
+3. **INATIVO / BLOQUEADO**
+
+Tudo deve ser validado **no backend + middleware**, nunca só no front.
+
+---
+
+## 🧱 NOVA ESTRUTURA DE ROTAS
+
+```
+/app
+ ├─ /client
+ │   └─ page.tsx
+ ├─ /admin
+ │   ├─ page.tsx
+ │   ├─ products/page.tsx
+ │   ├─ users/page.tsx
+ │   └─ licenses/page.tsx
+```
+
+---
+
+## 🔒 PROTEÇÃO DE ROTAS (OBRIGATÓRIO)
+
+### MIDDLEWARE
+
+Atualizar o `middleware.ts` para:
+
+* `/admin/*`
+
+  * Apenas `role === "admin"`
+* `/client/*`
+
+  * Apenas `role === "client"`
+
+Se:
+
+* token inexistente → `/login`
+* role errada → `/login`
+* usuário inativo → `/login`
+
+---
+
+## 👤 USUÁRIOS (ADMIN CONTROLA TUDO)
+
+### MODELO DE USUÁRIO
+
+```ts
+{
+  id: string
+  email: string
+  passwordHash: string
+  role: "admin" | "client"
+  active: boolean
+}
+```
+
+### ADMIN PODE:
+
+✅ Criar usuários
+✅ Definir senha
+✅ Ativar / desativar usuários
+✅ Alterar role
+✅ Bloquear acesso imediatamente
+
+Usuário **desativado não consegue logar**, mesmo com senha correta.
+
+---
+
+## 🧾 PRODUTOS (SINCRONIZADOS)
+
+### MODELO DE PRODUTO
+
+```ts
+{
+  id: string
+  name: string
+  description: string
+  active: boolean
+}
+```
+
+### REGRAS
+
+* ADMIN:
+
+  * Criar produto
+  * Editar produto
+  * Ativar / desativar produto
+* CLIENT:
+
+  * Só vê produtos `active === true`
+* Produto desativado:
+
+  * Some automaticamente do dashboard do CLIENT
+
+---
+
+## 🔑 LICENÇAS / KEYS (SEGURANÇA REAL)
+
+### MODELO DE LICENÇA
+
+```ts
+{
+  key: string
+  userId: string
+  productId: string
+  expiresAt: Date | null
+  active: boolean
+}
+```
+
+### REGRAS
+
+* ADMIN pode:
+
+  * Gerar keys únicas
+  * Vincular a usuários e produtos
+  * Ativar / desativar licenças
+  * Definir expiração
+* CLIENT:
+
+  * Só vê produtos que tenha licença ativa
+* Licença expirada ou desativada:
+
+  * Produto some do CLIENT
+
+---
+
+## 🔐 AUTENTICAÇÃO (REFORÇO)
+
+* Login via API
+* JWT com:
+
+```ts
+{
+  userId,
+  role,
+  active
+}
+```
+
+* Cookie HTTP-only
+* Middleware valida:
+
+  * Token
+  * Role
+  * Active
+  * Expiração
+
+---
+
+## 🖥️ DASHBOARD CLIENT
+
+Página `/client` deve:
+
+* Exibir:
+
+  * Produtos ativos
+  * Somente se o usuário tiver licença válida
+* Nunca permitir ações de edição
+* Apenas leitura
+
+---
+
+## 🛡️ SEGURANÇA EXTRA (OBRIGATÓRIO)
+
+* Nunca confiar no front-end
+* Todas validações no backend
+* API retorna 401 / 403 corretamente
+* Proteção contra acesso direto por URL
+* Código pronto para produção
+
+---
+
+## 🌍 DEPLOY
+
+* Totalmente compatível com Vercel
+* `.env.local` com:
+
+```
+JWT_SECRET=super_secret_key
+```
+
+---
+
+## 🎯 RESULTADO FINAL ESPERADO
+
+✔ Admin controla tudo
+✔ Client só vê o que tem direito
+✔ Produtos sincronizados
+✔ Licenças funcionais
+✔ Segurança real (nível SaaS)
+
+---
+
+## 🔮 EXTRAS (SE SOBRAR TEMPO)
+
+* Hash de senha com bcrypt
+* Logs de login
+* Refresh token
+* Expiração automática de licença
+
+---
+
+Se quiser, no próximo passo eu posso:
+
+* 🔥 Criar o **modelo de banco (Prisma)**
+* 🔥 Criar **diagramas de segurança**
+* 🔥 Transformar isso em **produto SaaS vendável**
+* 🔥 Integrar **pagamentos (Stripe / Mercado Pago)**
+
+É só dizer qual o próximo passo 🚀

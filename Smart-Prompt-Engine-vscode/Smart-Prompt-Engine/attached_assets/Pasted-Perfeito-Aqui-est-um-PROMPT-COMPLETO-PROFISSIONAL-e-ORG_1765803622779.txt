@@ -1,0 +1,185 @@
+Perfeito 👍
+Aqui está um **PROMPT COMPLETO, PROFISSIONAL e ORGANIZADO** para você **colar direto no Replit AI**, exatamente com tudo que a gente construiu e decidiu.
+
+---
+
+## 🔐 PROMPT PARA REPLIT AI — VIP PLATFORM (SEGURANÇA REAL)
+
+> Quero que você crie um **projeto Next.js 14 (App Router)** com **segurança real**, preparado para **deploy na Vercel**, seguindo exatamente as regras abaixo.
+
+---
+
+### 🎯 OBJETIVO DO PROJETO
+
+Criar uma **plataforma VIP** com:
+
+* Login real
+* Dashboard ADMIN protegido
+* Segurança verdadeira (não apenas front-end)
+* Bloqueio total de acesso por URL direta
+* Sessão via **cookie HTTP-only**
+* Middleware protegendo rotas
+
+---
+
+### 🧱 STACK OBRIGATÓRIA
+
+* Next.js 14 (App Router)
+* API Routes (`route.ts`)
+* JWT
+* Cookies HTTP-only
+* Middleware (Edge Runtime)
+* Compatível com Vercel
+
+---
+
+### 🗂️ ESTRUTURA OBRIGATÓRIA
+
+```
+/app
+ ├─ /login
+ │   └─ page.tsx
+ ├─ /admin
+ │   └─ page.tsx
+ ├─ /api
+ │   └─ /auth
+ │       ├─ login/route.ts
+ │       └─ logout/route.ts
+ ├─ middleware.ts
+ └─ layout.tsx
+```
+
+---
+
+### 🔐 REGRAS DE SEGURANÇA (MUITO IMPORTANTE)
+
+1. O **admin NÃO pode ser acessado por URL direta**
+2. Se tentar acessar `/admin` sem login → redirecionar para `/login`
+3. NÃO usar `localStorage` para autenticação
+4. Autenticação via **cookie HTTP-only**
+5. Middleware deve validar o cookie
+6. Logout deve apagar o cookie
+7. Tudo deve funcionar na Vercel
+
+---
+
+### 🛡️ MIDDLEWARE (OBRIGATÓRIO)
+
+Crie um `middleware.ts` que:
+
+* Intercepte qualquer rota `/admin`
+* Verifique se existe o cookie `vip_token`
+* Se não existir → redirecione para `/login`
+
+---
+
+### 🔑 LOGIN (API)
+
+Criar rota:
+
+```
+POST /api/auth/login
+```
+
+Regras:
+
+* Usuário admin fixo:
+
+  * usuário: `admin`
+  * senha: `123456`
+* Gerar JWT com:
+
+  * `{ role: "admin" }`
+  * expiração de 2h
+* Salvar token em cookie:
+
+  * httpOnly
+  * secure
+  * sameSite: strict
+  * path: /
+
+---
+
+### 🔓 LOGOUT (API)
+
+Criar rota:
+
+```
+POST /api/auth/logout
+```
+
+Regras:
+
+* Remover cookie `vip_token`
+* Redirecionar para `/login`
+
+---
+
+### 🧠 LOGIN PAGE
+
+* Formulário simples
+* Envia usuário e senha para `/api/auth/login`
+* Se sucesso → redireciona para `/admin`
+* Se erro → alerta de erro
+
+---
+
+### 🛠️ ADMIN DASHBOARD
+
+* Página `/admin`
+* Conteúdo só aparece se o usuário estiver autenticado
+* Pode ser um texto simples inicialmente:
+
+  * “ADMIN DASHBOARD SEGURO 🔐”
+
+---
+
+### 🌐 DEPLOY
+
+O projeto deve estar:
+
+* 100% compatível com Vercel
+* Sem dependências quebradas
+* Usando `.env.local` para `JWT_SECRET`
+
+---
+
+### ⚠️ NÃO FAZER
+
+❌ Não usar Firebase
+❌ Não usar Supabase
+❌ Não usar autenticação só em front-end
+❌ Não usar `localStorage` para login
+
+---
+
+### ✅ RESULTADO FINAL ESPERADO
+
+* Acessar `/admin` sem login → BLOQUEADO
+* Login correto → acesso permitido
+* Logout → acesso bloqueado novamente
+* Segurança real, profissional e escalável
+
+---
+
+Se terminar, **explique cada arquivo criado** e como posso expandir depois para:
+
+* CRUD de produtos
+* Usuários
+* Permissões (roles)
+
+---
+
+🔥 **IMPORTANTE**:
+Quero código limpo, organizado e seguindo boas práticas profissionais.
+
+---
+
+Se quiser, depois eu posso te entregar:
+
+* Versão com banco de dados
+* Versão SaaS
+* Versão multi-admin
+* Versão com pagamentos
+
+Só me dizer.
